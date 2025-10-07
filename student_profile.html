@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portal Events & Student Profiles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Portal Events & Student Profiles</h2>
+
+<div class="section events">
+  <h3>📅 Upcoming Events</h3>
+  <div id="eventsList"></div>
+</div>
+
+<div class="section profiles">
+  <h3>👩‍🎓 Student Profiles</h3>
+  <div class="profiles-list" id="profilesList"></div>
+</div>
+
+<script>
+  // Event data JSON
+  const eventsJSON = `[
+    {"name": "Orientation Day", "date": "2025-10-15"},
+    {"name": "Science Fair", "date": "2025-11-02"},
+    {"name": "Sports Week", "date": "2025-11-20"},
+    {"name": "Coding Hackathon", "date": "2025-12-05"}
+  ]`;
+
+  // Student data JSON (without images)
+  const studentsJSON = `[
+    {"name": "Student-1", "course": "Computer Engineering"},
+    {"name": "Student-2", "course": "Information Technology"},
+    {"name": "Student-3", "course": "Electronics"},
+    {"name": "Student-4", "course": "Mechanical Engineering"}
+  ]`;
+
+  // Parse JSON
+  const events = JSON.parse(eventsJSON);
+  const students = JSON.parse(studentsJSON);
+
+  // Render Events
+  const eventsList = document.getElementById("eventsList");
+  events.forEach(event => {
+    const div = document.createElement("div");
+    div.className = "event-item";
+    div.innerText = `${event.name} — ${event.date}`;
+    eventsList.appendChild(div);
+  });
+
+  // Render Student Profiles
+  const profilesList = document.getElementById("profilesList");
+  students.forEach(student => {
+    const card = document.createElement("div");
+    card.className = "profile-card";
+    card.innerHTML = `
+      <h3>${student.name}</h3>
+      <p>${student.course}</p>
+    `;
+    profilesList.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
